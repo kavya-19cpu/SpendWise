@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SpendWise Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:linear-gradient(135deg,#87CEEB,#4FACFE);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-box{
+            background:white;
+            width:380px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h1{
+            color:#1E88E5;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        input:focus{
+            border-color:#1E88E5;
+            outline:none;
+            box-shadow:0 0 5px #1E88E5;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:bold;
+            color:white;
+        }
+
+        .signup{
+            background:#1E88E5;
+        }
+
+        .login{
+            background:#1565C0;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        .footer{
+            margin-top:15px;
+            color:#777;
+            font-size:12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>💰 SpendWise</h1>
+
+    <p>Smart Expense Tracking & Analytics</p>
+
+    <input type="text" id="name" placeholder="Full Name">
+
+    <input type="text" id="username" placeholder="Email Address">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="signup" onclick="createAccount()">
+        Create Account
+    </button>
+
+    <button class="login" onclick="login()">
+        Login
+    </button>
+
+    <div class="footer">
+        © 2026 SpendWise
+    </div>
+
+</div>
+
+<script>
+
+if(localStorage.getItem("currentUser")){
+    window.location.href="tracker.html";
+}
+
+function createAccount(){
+
+    const name =
+    document.getElementById("name").value.trim();
+
+    const username =
+    document.getElementById("username").value.trim();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    const nameRegex=/^[A-Za-z ]+$/;
+
+    const emailRegex=
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!name || !username || !password){
+        alert("Fill all fields");
+        return;
+    }
+
+    if(!nameRegex.test(name)){
+        alert("Name should contain letters only");
+        return;
+    }
+
+    if(!emailRegex.test(username)){
+        alert("Enter valid email");
+        return;
+    }
+
+    let users=
+    JSON.parse(localStorage.getItem("users"))
+    || [];
+
+    if(users.find(u=>u.username===username)){
+        alert("Email already exists");
+        return;
+    }
+
+    const newUser={
+        name,
+        username,
+        password
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(newUser)
+    );
+
+    alert("Account Created Successfully");
+
+    window.location.href="tracker.html";
+}
+
+function login(){
+
+    const username=
+    document.getElementById("username").value.trim();
+
+    const password=
+    document.getElementById("password").value.trim();
+
+    let users=
+    JSON.parse(localStorage.getItem("users"))
+    || [];
+
+    const user=
+    users.find(
+        u=>
+        u.username===username &&
+        u.password===password
+    );
+
+    if(!user){
+        alert("Invalid Login");
+        return;
+    }
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(user)
+    );
+
+    window.location.href="tracker.html";
+}
+
+</script>
+
+</body>
+</html>

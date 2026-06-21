@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="welcome-container">
+
+        <div class="welcome-card">
+
+            <h1>💸SpendWise</h1>
+
+            <p>
+                Manage your finances efficiently with real-time expense tracking, insights, and smart budgeting.
+            </p>
+
+            <button onclick="startApp()">
+                🚀Get Started
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function startApp() {
+
+            if (localStorage.getItem("currentUser")) {
+
+                window.location.href = "tracker.html";
+
+            } else {
+
+                window.location.href = "login.html";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

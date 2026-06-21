@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Financial Insights Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📊 SpendWise Financial Insights Dashboard</h1>
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <p>₹<span id="total">0</span></p>
+            </div>
+
+            <div class="card">
+                <h3>Highest Expense</h3>
+                <p>₹<span id="high">0</span></p>
+            </div>
+
+            <div class="card">
+                <h3>Lowest Expense</h3>
+                <p>₹<span id="low">0</span></p>
+            </div>
+
+            <div class="card">
+                <h3>Total Expense Entries</h3>
+                <p><span id="transactions">0</span></p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h3>📅 View Specific Month Analysis</h3>
+
+        <input type="month" id="chartMonth">
+
+        <button onclick="updateCharts()">
+            Show Analysis
+        </button>
+
+        <button onclick="showAllData()">
+            Show All Months
+        </button>
+
+        <hr>
+
+        <h2> Expense Category Distribution</h2>
+
+        <canvas id="pieChart"></canvas>
+
+        <hr>
+
+        <h2>📈 Monthly Spending Trends</h2>
+
+        <canvas id="barChart"></canvas>
+
+        <hr>
+
+        <h2>📋 Monthly Financial Summary</h2>
+
+        <div id="monthlySummary"></div>
+
+        <br>
+
+        <button onclick="window.location.href='tracker.html'">
+            ⬅ Back To SpendWise
+        </button>
+
+    </div>
+
+    <script src="analysis.js"></script>
+
+</body>
+
+</html>

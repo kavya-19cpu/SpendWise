@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Smart Expense Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 SpendWise Expense Tracker</h1>
+        <h2 id="welcomeUser"></h2>
+
+        <button onclick="logout()">
+            🚪 Logout
+        </button>
+
+        <hr>
+
+        <!-- Budget -->
+        <input type="number" id="budget" placeholder="Set Monthly Budget (₹15000)">
+
+        <div id="budgetAlert"></div>
+
+        <hr>
+
+        <!-- Expense Form -->
+
+        <input type="text" id="title" placeholder="Expense Title">
+
+        <p id="titleError" style="color:red;"></p>
+
+        <input type="number" id="amount" placeholder="Expense Amount">
+
+        <input type="date" id="expenseDate">
+
+        <select id="category">
+
+            <option>Food & Dining</option>
+            <option>Travel & Transport</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>Rent & Utilities</option>
+            <option>Others</option>
+
+        </select>
+
+        <button onclick="addExpense()">
+            ➕ Add / Update Expense
+        </button>
+
+        <button onclick="resetData()">
+            🗑 Clear All Data </button>
+
+        <button onclick="goToAnalysis()">
+            📊 SpendWise Analytics Dashboard </button>
+
+        <hr>
+
+        <!-- Search -->
+
+        <input type="text" id="searchTitle" placeholder="Search Expense" onkeyup="applyFilters()">
+
+        <!-- Filter -->
+
+        <select id="filterCategory" onchange="applyFilters()">
+
+            <option value="All">All Categories</option>
+            <option>Food & Dining</option>
+            <option>Travel & Transport</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>Rent & Utilities</option>
+            <option>Others</option>
+
+        </select>
+
+        <hr>
+
+        <!-- Monthly Report -->
+
+        <h2>📅 Monthly Financial Report</h2>
+        <input type="month" id="monthFilter">
+
+        <button onclick="monthlyReport()">
+            Show Report
+        </button>
+
+        <p id="monthResult"></p>
+
+        <ul id="monthExpenseList"></ul>
+
+        <hr>
+
+        <!-- Expense List -->
+
+        <h2>💰 Expense Records</h2>
+        <ul id="list"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
